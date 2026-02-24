@@ -1,0 +1,65 @@
+# SFT (Supervised Fine-Tuning) Configuration
+
+# Model Configuration
+model:
+  base_model: "Qwen/Qwen3-VL-4B"  # Base model
+  freeze_qwen: true                # Freeze base model parameters
+  activate_image_features: true    # Enable image feature processing
+
+# Training Configuration
+training:
+  method: "sft"                    # Training method: "sft"
+  num_epochs: 4                    # Number of training epochs
+  seed: 42                         # Random seed for reproducibility
+
+# Loss Configuration
+loss:
+  use_spdr_loss: false             # Disable SP-DR loss (use standard SFT)
+
+# Optimizer Configuration
+optimizer:
+  learning_rate: 1.0e-4            # Learning rate
+  weight_decay: 0.01               # Weight decay for regularization
+  max_grad_norm: 1.0               # Gradient clipping threshold
+
+# Data Configuration
+data:
+  batch_size: 2                    # Batch size per GPU
+  accumulate_grad_batches: 16      # Gradient accumulation steps
+  num_workers: 4                   # Number of data loading workers
+  max_image_size: 448              # Maximum image size
+  max_size_validation: 500         # Maximum validation samples
+  use_cn: true                     # Use Chinese data
+  use_en: true                     # Use English data
+
+# Memory Optimization
+memory:
+  gradient_checkpointing: true     # Enable gradient checkpointing
+  mixed_precision: "bf16"          # Mixed precision: "fp16", "bf16", or null
+  empty_cache_steps: 10            # Empty CUDA cache every N steps
+
+# Logging Configuration
+logging:
+  log_every_n_steps: 10            # Log metrics every N steps
+  save_every_n_steps: 500          # Save checkpoint every N steps
+  tensorboard_dir: "runs"          # TensorBoard log directory
+  csv_log_dir: "logs"              # CSV log directory
+
+# Checkpoint Configuration
+checkpoint:
+  save_top_k: 3                    # Save top K checkpoints
+  monitor: "val_loss"              # Metric to monitor
+  mode: "min"                      # Minimize or maximize metric
+  save_last: true                  # Save last checkpoint
+
+# GPU Configuration
+gpu:
+  devices: [0]                     # GPU devices to use
+  strategy: "auto"                 # Training strategy: "auto", "ddp", etc.
+  precision: "bf16-mixed"          # Training precision
+
+# Paths
+paths:
+  data_root: "/root/autodl-tmp/vary_data"
+  output_dir: "/root/autodl-tmp/checkpoints"
+  cache_dir: "/root/autodl-tmp/.cache"
